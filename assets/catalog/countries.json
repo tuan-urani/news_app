@@ -1,0 +1,18 @@
+{
+  "countries": [
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "nativeName": "Việt Nam",
+      "defaultLanguageCode": "vn",
+      "supportedLanguageCodes": ["vn"]
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "nativeName": "United States",
+      "defaultLanguageCode": "us",
+      "supportedLanguageCodes": ["us"]
+    }
+  ]
+}

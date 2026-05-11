@@ -1,0 +1,284 @@
+{
+  "countryCode": "US",
+  "languageCode": "us",
+  "providers": [
+    {
+      "id": "npr",
+      "name": "NPR",
+      "description": "Independent public radio news and analysis from the United States.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.npr.org",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://feeds.npr.org/1001/rss.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "us",
+          "name": "U.S.",
+          "rssUrl": "https://feeds.npr.org/1003/rss.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://feeds.npr.org/1004/rss.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://feeds.npr.org/1006/rss.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://feeds.npr.org/1055/rss.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://feeds.npr.org/1019/rss.xml",
+          "sortOrder": 5
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "rssUrl": "https://feeds.npr.org/1128/rss.xml",
+          "sortOrder": 6
+        },
+        {
+          "id": "science",
+          "name": "Science",
+          "rssUrl": "https://feeds.npr.org/1007/rss.xml",
+          "sortOrder": 7
+        },
+        {
+          "id": "culture",
+          "name": "Culture",
+          "rssUrl": "https://feeds.npr.org/1008/rss.xml",
+          "sortOrder": 8
+        }
+      ]
+    },
+    {
+      "id": "nytimes",
+      "name": "The New York Times",
+      "description": "National, world, business, technology and culture reporting.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.nytimes.com",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "us",
+          "name": "U.S.",
+          "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "entertainment",
+          "name": "Arts",
+          "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml",
+          "sortOrder": 5
+        },
+        {
+          "id": "trend",
+          "name": "Trend",
+          "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/MostViewed.xml",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "abcnews",
+      "name": "ABC News",
+      "description": "Breaking news, U.S., international, business, health and entertainment coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://abcnews.go.com",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/topstories",
+          "sortOrder": 0
+        },
+        {
+          "id": "us",
+          "name": "U.S.",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/usheadlines",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/internationalheadlines",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/moneyheadlines",
+          "sortOrder": 3
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/technologyheadlines",
+          "sortOrder": 4
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/healthheadlines",
+          "sortOrder": 5
+        },
+        {
+          "id": "entertainment",
+          "name": "Entertainment",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/entertainmentheadlines",
+          "sortOrder": 6
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://feeds.abcnews.com/abcnews/sportsheadlines",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "id": "foxnews",
+      "name": "Fox News",
+      "description": "U.S., world, politics, health, sports, technology and entertainment news.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.foxnews.com",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/latest.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "us",
+          "name": "U.S.",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/us.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/world.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "politics",
+          "name": "Politics",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/politics.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/health.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/sports.xml",
+          "sortOrder": 5
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/tech.xml",
+          "sortOrder": 6
+        },
+        {
+          "id": "entertainment",
+          "name": "Entertainment",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/entertainment.xml",
+          "sortOrder": 7
+        },
+        {
+          "id": "lifestyle",
+          "name": "Lifestyle",
+          "rssUrl": "https://moxie.foxnews.com/google-publisher/lifestyle.xml",
+          "sortOrder": 8
+        }
+      ]
+    },
+    {
+      "id": "cnbc",
+      "name": "CNBC",
+      "description": "Business, markets, technology and global financial news.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.cnbc.com",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+          "sortOrder": 0
+        },
+        {
+          "id": "us",
+          "name": "U.S.",
+          "rssUrl": "https://www.cnbc.com/id/15837362/device/rss/rss.html",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.cnbc.com/id/10001147/device/rss/rss.html",
+          "sortOrder": 3
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+          "sortOrder": 4
+        }
+      ]
+    }
+  ]
+}
