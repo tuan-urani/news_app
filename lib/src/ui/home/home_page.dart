@@ -9,6 +9,7 @@ import 'package:news/src/ui/home/components/home_body.dart';
 import 'package:news/src/ui/home/components/home_drawer.dart';
 import 'package:news/src/ui/home/components/home_navigation_header.dart';
 import 'package:news/src/utils/article_launcher.dart';
+import 'package:news/src/utils/article_sharer.dart';
 import 'package:news/src/utils/app_colors.dart';
 import 'package:news/src/utils/app_pages.dart';
 
@@ -42,8 +43,9 @@ class _HomePageState extends State<HomePage> {
             backgroundColor: AppColors.background,
             appBar: HomeNavigationHeader(
               selectedTab: state.selectedTab,
-              hasTabSelection: !state.isShowingSavedArticles,
+              isShowingSavedArticles: state.isShowingSavedArticles,
               onTabSelected: _bloc.selectTab,
+              onSavedBackTap: _bloc.hideSavedArticles,
               onSettingsTap: _openSettings,
             ),
             drawer: HomeDrawer(
@@ -57,6 +59,7 @@ class _HomePageState extends State<HomePage> {
               onAddSources: _openManageSources,
               onOpenArticle: _openArticle,
               onBookmarkTap: _bloc.toggleBookmark,
+              onShareArticle: _shareArticle,
               onProviderTap: _openProvider,
               onLoadMore: _bloc.loadMoreCurrentTab,
             ),
@@ -93,5 +96,9 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _openArticle(Article article) async {
     await ArticleLauncher.open(context, article);
+  }
+
+  Future<void> _shareArticle(Article article) async {
+    await ArticleSharer.share(context, article);
   }
 }

@@ -1,15 +1,20 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../model/user_preference.dart';
+import '../../locale/translation_manager.dart';
 
 abstract class UserPreferenceRepository {
   Future<UserPreference> getPreference();
+
+  Future<String> getAppLocaleCode();
 
   Future<void> saveOnboardingPreference({
     required String countryCode,
     required String languageCode,
     required List<String> followedProviderIds,
   });
+
+  Future<void> setAppLocaleCode(String localeCode);
 
   Future<void> setFollowedProviderIds(List<String> providerIds);
 
@@ -24,6 +29,7 @@ class SharedPreferencesUserPreferenceRepository
   static const String _languageKey = 'selected_language_code';
   static const String _followedProvidersKey = 'followed_provider_ids';
   static const String _onboardingCompletedKey = 'onboarding_completed';
+  static const String _appLocaleKey = 'selected_app_locale_code';
 
   final SharedPreferences _preferences;
 
@@ -45,6 +51,14 @@ class SharedPreferencesUserPreferenceRepository
   }
 
   @override
+  Future<String> getAppLocaleCode() async {
+    final localeCode = _preferences.getString(_appLocaleKey) ?? '';
+    return TranslationManager.supportedLocaleCodes.contains(localeCode)
+        ? localeCode
+        : TranslationManager.defaultLocaleCode;
+  }
+
+  @override
   Future<void> saveOnboardingPreference({
     required String countryCode,
     required String languageCode,
@@ -61,6 +75,12 @@ class SharedPreferencesUserPreferenceRepository
       followedProviderIds,
     );
     await _preferences.setBool(_onboardingCompletedKey, true);
+  }
+
+  @override
+  Future<void> setAppLocaleCode(String localeCode) async {
+    if (!TranslationManager.supportedLocaleCodes.contains(localeCode)) return;
+    await _preferences.setString(_appLocaleKey, localeCode);
   }
 
   @override

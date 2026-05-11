@@ -28,6 +28,7 @@ import 'package:news/src/ui/onboarding/onboarding_page.dart';
 import 'package:news/src/ui/provider_detail/bloc/provider_detail_bloc.dart';
 import 'package:news/src/ui/provider_detail/provider_detail_page.dart';
 import 'package:news/src/ui/settings/settings_page.dart';
+import 'package:news/src/ui/widgets/articles/article_card.dart';
 import 'package:news/src/utils/article_launcher.dart';
 
 void main() {
@@ -47,6 +48,8 @@ void main() {
     expect(find.text('TODAY'), findsOneWidget);
     expect(find.text('TREND'), findsOneWidget);
     expect(find.text('VnExpress'), findsOneWidget);
+    expect(find.byIcon(Icons.notifications_none_rounded), findsNothing);
+    expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
   });
 
   testWidgets('Home top tabs switch between today and trend content', (
@@ -58,11 +61,71 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Today article'), findsOneWidget);
+    expect(find.text('01/01/2026'), findsOneWidget);
+    expect(find.text('00:00 · 01/01/2026'), findsNothing);
 
     await tester.tap(find.text('TREND'));
     await tester.pumpAndSettle();
 
     expect(find.text('Trend article'), findsOneWidget);
+  });
+
+  testWidgets('Home today and trend render drag swipe reader actions', (
+    WidgetTester tester,
+  ) async {
+    await _pumpHome(tester);
+
+    await tester.tap(find.text('TODAY'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PageView), findsNothing);
+    expect(find.byType(ArticleCard), findsNothing);
+    expect(find.text('Save'), findsOneWidget);
+    expect(find.text('Read full'), findsOneWidget);
+    expect(find.text('Share'), findsOneWidget);
+
+    await tester.tap(find.text('TREND'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PageView), findsNothing);
+    expect(find.text('Trend article'), findsOneWidget);
+  });
+
+  testWidgets('Home drag swipe reader advances to next article', (
+    WidgetTester tester,
+  ) async {
+    await _pumpHome(tester, newsRepository: _PagedNewsRepository());
+
+    await tester.tap(find.text('TODAY'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Today article 1'), findsOneWidget);
+
+    await tester.drag(find.text('Today article 1'), const Offset(0, -520));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Today article 2'), findsOneWidget);
+  });
+
+  testWidgets('Home horizontal swipe reader supports next and previous', (
+    WidgetTester tester,
+  ) async {
+    await _pumpHome(tester, newsRepository: _PagedNewsRepository());
+
+    await tester.tap(find.text('TODAY'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Today article 1'), findsOneWidget);
+
+    await tester.drag(find.text('Today article 1'), const Offset(-520, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Today article 2'), findsOneWidget);
+
+    await tester.drag(find.text('Today article 2'), const Offset(520, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Today article 1'), findsOneWidget);
   });
 
   testWidgets('Home drawer shows only implemented actions', (
@@ -92,7 +155,22 @@ void main() {
     await tester.tap(find.text('Favorite Articles'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Favorite Articles'), findsOneWidget);
+    expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.menu_rounded), findsNothing);
+    expect(find.byIcon(Icons.notifications_none_rounded), findsNothing);
+    expect(find.byIcon(Icons.settings_outlined), findsNothing);
+    expect(find.text('SITE'), findsNothing);
+    expect(find.text('TODAY'), findsNothing);
+    expect(find.text('TREND'), findsNothing);
     expect(find.text('Saved article'), findsOneWidget);
+    expect(find.byType(ArticleCard), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
+    expect(find.text('SITE'), findsOneWidget);
   });
 
   testWidgets('Home renders on compact widths with larger text scale', (
@@ -131,37 +209,43 @@ void main() {
     }
   });
 
-  test('RSS repository trend excludes providers without trend RSS', () async {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
-    final preferences = await SharedPreferences.getInstance();
-    final requestedUrls = <String>[];
-    final dio = Dio()
-      ..interceptors.add(
-        InterceptorsWrapper(
-          onRequest: (options, handler) {
-            requestedUrls.add(options.uri.toString());
-            handler.resolve(
-              Response<String>(
-                requestOptions: options,
-                statusCode: 200,
-                data: _trendRssXml,
-              ),
-            );
-          },
-        ),
+  test(
+    'RSS repository trend falls back to latest RSS when trend is missing',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final preferences = await SharedPreferences.getInstance();
+      final requestedUrls = <String>[];
+      final dio = Dio()
+        ..interceptors.add(
+          InterceptorsWrapper(
+            onRequest: (options, handler) {
+              requestedUrls.add(options.uri.toString());
+              handler.resolve(
+                Response<String>(
+                  requestOptions: options,
+                  statusCode: 200,
+                  data: _trendRssXml,
+                ),
+              );
+            },
+          ),
+        );
+      final repository = RssNewsRepository(dio, preferences);
+
+      final articles = await repository.getTrending(
+        _providers,
+        forceRefresh: true,
       );
-    final repository = RssNewsRepository(dio, preferences);
 
-    final articles = await repository.getTrending(
-      _providers,
-      forceRefresh: true,
-    );
-
-    expect(articles.map((article) => article.title), <String>['Trend article']);
-    expect(requestedUrls, <String>[
-      'https://vnexpress.net/rss/tin-xem-nhieu.rss',
-    ]);
-  });
+      expect(articles.map((article) => article.title), <String>[
+        'Trend article',
+      ]);
+      expect(requestedUrls, <String>[
+        'https://vnexpress.net/rss/tin-xem-nhieu.rss',
+        'https://thanhnien.vn/rss/home.rss',
+      ]);
+    },
+  );
 
   test('RSS repository decodes HTML entities in article text', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -305,6 +389,7 @@ void main() {
     expect(find.text('Select recommended'), findsOneWidget);
     expect(find.text('VnExpress'), findsOneWidget);
     expect(find.text('Thanh Niên'), findsOneWidget);
+    expect(find.text('Skip for now'), findsNothing);
   });
 
   testWidgets('Onboarding renders on compact widths with larger text scale', (
@@ -324,32 +409,37 @@ void main() {
     }
   });
 
-  test('LocalProviderRepository loads United States catalog', () async {
+  test('LocalProviderRepository loads all country catalogs', () async {
     final repository = LocalProviderRepository();
 
     final countries = await repository.getCountries();
-    final providers = await repository.getProviders(
-      countryCode: 'US',
-      languageCode: 'us',
-    );
-    final providerIds = providers.map((provider) => provider.id).toSet();
+    final countryCodes = countries.map((country) => country.code).toSet();
+    const expectedProviderCounts = <String, int>{
+      'VN': 4,
+      'US': 5,
+      'UK': 4,
+      'CA': 3,
+      'AU': 5,
+      'DE': 4,
+      'FR': 3,
+      'JP': 3,
+      'KR': 3,
+    };
 
-    expect(countries.map((country) => country.code), contains('US'));
-    expect(providers, hasLength(5));
-    expect(
-      providerIds,
-      containsAll(<String>{'npr', 'nytimes', 'abcnews', 'foxnews', 'cnbc'}),
-    );
-    expect(
-      providers.every((provider) => provider.latestCategory != null),
-      true,
-    );
-    expect(
-      providers
-          .firstWhere((provider) => provider.id == 'nytimes')
-          .trendCategory,
-      isNotNull,
-    );
+    expect(countryCodes, containsAll(expectedProviderCounts.keys));
+
+    for (final entry in expectedProviderCounts.entries) {
+      final providers = await repository.getProviders(
+        countryCode: entry.key,
+        languageCode: entry.key.toLowerCase(),
+      );
+
+      expect(providers, hasLength(entry.value));
+      expect(
+        providers.every((provider) => provider.latestCategory != null),
+        true,
+      );
+    }
   });
 
   testWidgets('Manage sources renders search and provider selection', (
@@ -387,20 +477,45 @@ void main() {
     },
   );
 
-  testWidgets('Settings renders themed actions and clear cache feedback', (
+  testWidgets('Settings renders themed actions and language dropdown', (
     WidgetTester tester,
   ) async {
     await _pumpSettings(tester);
 
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Manage sources'), findsOneWidget);
-    expect(find.text('Clear article cache'), findsOneWidget);
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
     expect(find.text('Reset onboarding'), findsOneWidget);
+    expect(find.text('Clear article cache'), findsNothing);
+  });
 
-    await tester.tap(find.text('Clear article cache'));
-    await tester.pumpAndSettle();
+  testWidgets('Settings switches app language from dropdown', (
+    WidgetTester tester,
+  ) async {
+    final preferenceRepository = _FakeUserPreferenceRepository();
+    Locale? updatedLocale;
 
-    expect(find.text('Article cache cleared'), findsOneWidget);
+    await _pumpSettings(
+      tester,
+      preferenceRepository: preferenceRepository,
+      onLocaleChanged: (locale) async {
+        updatedLocale = locale;
+      },
+    );
+
+    await tester.tap(find.byType(DropdownButton<String>));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.text('Japanese').last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump();
+
+    expect(preferenceRepository.appLocaleCode, 'ja_JP');
+    expect(updatedLocale?.languageCode, 'ja');
+    expect(updatedLocale?.countryCode, 'JP');
+    expect(find.text('Japanese'), findsWidgets);
   });
 
   testWidgets('Settings renders on compact widths with larger text scale', (
@@ -425,8 +540,19 @@ void main() {
   ) async {
     await _pumpProviderDetail(tester);
 
-    expect(find.text('VnExpress'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('VnExpress'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('VnExpress'), findsNWidgets(2));
     expect(find.text('Follow'), findsOneWidget);
+    expect(
+      tester.getSize(find.widgetWithText(OutlinedButton, 'Follow')).width,
+      lessThan(140),
+    );
     expect(find.text('Latest'), findsOneWidget);
     expect(find.text('Trend'), findsOneWidget);
     expect(find.text('Detail article 1'), findsOneWidget);
@@ -487,12 +613,13 @@ void main() {
 Future<void> _pumpHome(
   WidgetTester tester, {
   double textScaleFactor = 1,
+  NewsRepository? newsRepository,
 }) async {
   Get.put<HomeBloc>(
     HomeBloc(
       _FakeProviderRepository(),
       _FakeUserPreferenceRepository(),
-      _FakeNewsRepository(),
+      newsRepository ?? _FakeNewsRepository(),
       _FakeSavedArticleRepository(),
     ),
   );
@@ -579,9 +706,12 @@ Future<void> _pumpManageSources(
 Future<void> _pumpSettings(
   WidgetTester tester, {
   double textScaleFactor = 1,
+  UserPreferenceRepository? preferenceRepository,
+  LocaleUpdater? onLocaleChanged,
 }) async {
+  final repository = preferenceRepository ?? _FakeUserPreferenceRepository();
   Get.put<SettingsController>(
-    SettingsController(_FakeUserPreferenceRepository(), _FakeNewsRepository()),
+    SettingsController(repository, onLocaleChanged: onLocaleChanged),
   );
 
   await tester.pumpWidget(
@@ -713,6 +843,13 @@ class _ProviderDetailProviderRepository extends _FakeProviderRepository {
 }
 
 class _FakeUserPreferenceRepository implements UserPreferenceRepository {
+  String appLocaleCode = TranslationManager.defaultLocaleCode;
+
+  @override
+  Future<String> getAppLocaleCode() async {
+    return appLocaleCode;
+  }
+
   @override
   Future<UserPreference> getPreference() async {
     return const UserPreference(
@@ -734,12 +871,23 @@ class _FakeUserPreferenceRepository implements UserPreferenceRepository {
   }) async {}
 
   @override
+  Future<void> setAppLocaleCode(String localeCode) async {
+    appLocaleCode = localeCode;
+  }
+
+  @override
   Future<void> setFollowedProviderIds(List<String> providerIds) async {}
 }
 
 class _RecordingUserPreferenceRepository implements UserPreferenceRepository {
+  String appLocaleCode = TranslationManager.defaultLocaleCode;
   String? savedCountryCode;
   String? savedLanguageCode;
+
+  @override
+  Future<String> getAppLocaleCode() async {
+    return appLocaleCode;
+  }
 
   @override
   Future<UserPreference> getPreference() async {
@@ -757,6 +905,11 @@ class _RecordingUserPreferenceRepository implements UserPreferenceRepository {
   }) async {
     savedCountryCode = countryCode;
     savedLanguageCode = languageCode;
+  }
+
+  @override
+  Future<void> setAppLocaleCode(String localeCode) async {
+    appLocaleCode = localeCode;
   }
 
   @override

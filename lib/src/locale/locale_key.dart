@@ -46,6 +46,11 @@ class LocaleKey {
   static const String articleOpenError = 'article_open_error';
   static const String articleBookmark = 'article_bookmark';
   static const String articleRemoveBookmark = 'article_remove_bookmark';
+  static const String articleSave = 'article_save';
+  static const String articleSaved = 'article_saved';
+  static const String articleReadFull = 'article_read_full';
+  static const String articleShare = 'article_share';
+  static const String articleShareError = 'article_share_error';
   static const String providerFollow = 'provider_follow';
   static const String providerUnfollow = 'provider_unfollow';
   static const String providerNoArticles = 'provider_no_articles';
@@ -53,7 +58,10 @@ class LocaleKey {
   static const String manageSourcesSearchHint = 'manage_sources_search_hint';
   static const String settingsTitle = 'settings_title';
   static const String settingsManageSources = 'settings_manage_sources';
+  static const String settingsLanguage = 'settings_language';
+  static const String settingsLanguageEnglish = 'settings_language_english';
+  static const String settingsLanguageJapanese = 'settings_language_japanese';
+  static const String settingsLanguageVietnamese =
+      'settings_language_vietnamese';
   static const String settingsResetOnboarding = 'settings_reset_onboarding';
-  static const String settingsClearCache = 'settings_clear_cache';
-  static const String settingsCacheCleared = 'settings_cache_cleared';
 }

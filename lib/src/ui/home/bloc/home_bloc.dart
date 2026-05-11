@@ -219,6 +219,10 @@ class HomeBloc extends Cubit<HomeState> {
     );
   }
 
+  void hideSavedArticles() {
+    emit(state.copyWith(isShowingSavedArticles: false));
+  }
+
   Future<void> loadArticles({bool forceRefresh = false}) async {
     if (state.followedProviders.isEmpty) {
       emit(state.copyWith(articleStatus: FetchStatus.success));

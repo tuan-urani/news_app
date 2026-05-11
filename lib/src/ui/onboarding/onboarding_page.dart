@@ -239,38 +239,22 @@ class _BottomActions extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
           child: state.isLastStep
-              ? Column(
-                  mainAxisSize: MainAxisSize.min,
+              ? Row(
                   children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: bloc.previousStep,
-                            child: Text(LocaleKey.onboardingBack.tr),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () async {
-                              await bloc.complete(useRecommendedIfEmpty: true);
-                              Get.offAllNamed(AppPages.main);
-                            },
-                            child: Text(LocaleKey.commonDone.tr),
-                          ),
-                        ),
-                      ],
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: bloc.previousStep,
+                        child: Text(LocaleKey.onboardingBack.tr),
+                      ),
                     ),
-                    const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: TextButton(
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ElevatedButton(
                         onPressed: () async {
-                          await bloc.complete();
+                          await bloc.complete(useRecommendedIfEmpty: true);
                           Get.offAllNamed(AppPages.main);
                         },
-                        child: Text(LocaleKey.onboardingSkip.tr),
+                        child: Text(LocaleKey.commonDone.tr),
                       ),
                     ),
                   ],

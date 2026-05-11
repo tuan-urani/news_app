@@ -6,7 +6,7 @@
       "id": "npr",
       "name": "NPR",
       "description": "Independent public radio news and analysis from the United States.",
-      "logoUrl": "",
+      "logoUrl": "https://media.npr.org/images/podcasts/primary/npr_generic_image_300.jpg?s=200",
       "websiteUrl": "https://www.npr.org",
       "isRecommended": true,
       "categories": [
@@ -70,7 +70,7 @@
       "id": "nytimes",
       "name": "The New York Times",
       "description": "National, world, business, technology and culture reporting.",
-      "logoUrl": "",
+      "logoUrl": "https://static01.nyt.com/images/misc/NYT_logo_rss_250x40.png",
       "websiteUrl": "https://www.nytimes.com",
       "isRecommended": true,
       "categories": [
@@ -122,7 +122,7 @@
       "id": "abcnews",
       "name": "ABC News",
       "description": "Breaking news, U.S., international, business, health and entertainment coverage.",
-      "logoUrl": "",
+      "logoUrl": "https://s.abcnews.com/images/site/abcnews_google_rss_logo.png",
       "websiteUrl": "https://abcnews.go.com",
       "isRecommended": true,
       "categories": [

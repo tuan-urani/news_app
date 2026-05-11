@@ -16,6 +16,7 @@ Catalog là điểm mình control để đảm bảo app chỉ show provider có
 - App phải support provider có ít category hoặc chỉ có latest.
 - Mỗi country chỉ có một primary catalog language code. Onboarding không cho user chọn language riêng.
 - Trong product hiện tại, `defaultLanguageCode` nên khớp với country code viết thường, ví dụ `VN -> vn`.
+- Home Trend ưu tiên category `trend`; nếu provider không có `trend`, app fallback sang `latest` để tránh tab Trend bị trống ở country không có most-read RSS ổn định.
 
 ## Countries File
 
@@ -150,6 +151,7 @@ Bắt đầu nhỏ:
 - Add ít category nhưng chắc chắn có dữ liệu.
 - Ưu tiên `latest` trước.
 - Sau đó thêm business, sports, tech, entertainment nếu RSS ổn.
+- Chỉ thêm `trend` khi có most-read/trending RSS thật và ổn định. Nếu không có, để app fallback sang `latest`.
 
 ## Current Vietnam Catalog Validation
 
@@ -180,6 +182,84 @@ Notes:
 - CNN RSS endpoints were skipped because the validated feeds only worked over HTTP, not HTTPS.
 - AP News and Reuters endpoints tested during this pass did not return RSS items, so they were not added.
 - ABC News most-read endpoint was skipped because it did not return RSS items during validation.
+
+## Current United Kingdom Catalog Validation
+
+Validated RSS categories:
+
+- BBC News: latest, uk, world, business, tech, entertainment, sports
+- The Guardian: latest, uk, world, business, sports, entertainment
+- Sky News: latest, uk, world, business, politics, tech
+- The Independent: latest, world, business, sports
+
+## Current Canada Catalog Validation
+
+Validated RSS categories:
+
+- CBC News: latest, canada, world, politics, business, health, sports, tech
+- Global News: latest, canada, world, politics, business, health, sports, entertainment
+- National Post: latest, canada, world, business, sports, entertainment
+
+Note:
+
+- CTV News endpoints tested during this pass returned 404 pages, so they were not added.
+
+## Current Australia Catalog Validation
+
+Validated RSS categories:
+
+- ABC News Australia: latest, australia
+- SBS News: latest, australia, world
+- The Guardian Australia: latest, world, business, tech, sports, entertainment
+- news.com.au: latest, world, business, sports, entertainment
+- The Sydney Morning Herald: latest, australia, world, business, sports
+
+## Current Germany Catalog Validation
+
+Validated RSS categories:
+
+- Tagesschau: latest, germany, world, business, sports, science
+- DER SPIEGEL: latest, politics, business, tech, sports
+- DIE ZEIT: latest, politics, business, tech
+- Deutsche Welle: latest
+
+## Current France Catalog Validation
+
+Validated RSS categories:
+
+- Le Monde: latest, world, politics, business, sports, entertainment
+- France 24: latest, france, business, sports
+- Le Figaro: latest, world, business
+
+Note:
+
+- RFI endpoints tested during this pass did not return RSS content, so they were not added.
+
+## Current Japan Catalog Validation
+
+Validated RSS categories:
+
+- NHK News: latest, society, politics, business, world, science
+- The Asahi Shimbun: latest, society, world, business
+- The Japan Times: latest
+
+Note:
+
+- Japan Today endpoints tested during this pass did not return content.
+- The Japan Times category feeds tested during this pass were blocked by an HTML challenge, so only the main RSS feed was added.
+
+## Current South Korea Catalog Validation
+
+Validated RSS categories:
+
+- Yonhap News Agency: latest, korea, sports, entertainment
+- KBS World: latest, korea, politics, business, entertainment
+- BusinessKorea: latest, business, tech
+
+Note:
+
+- Korea Herald and Korea JoongAng Daily endpoints tested during this pass did not return RSS items.
+- Korea Times endpoints were inconsistent during validation, so they were not added.
 
 ## Remote Catalog Later
 

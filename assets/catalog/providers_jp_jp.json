@@ -1,0 +1,102 @@
+{
+  "countryCode": "JP",
+  "languageCode": "jp",
+  "providers": [
+    {
+      "id": "nhk",
+      "name": "NHK News",
+      "description": "Japan's public broadcaster covering society, politics, economy, international news and science.",
+      "logoUrl": "",
+      "websiteUrl": "https://www3.nhk.or.jp/news",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "最新",
+          "rssUrl": "https://www3.nhk.or.jp/rss/news/cat0.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "society",
+          "name": "社会",
+          "rssUrl": "https://www3.nhk.or.jp/rss/news/cat1.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "politics",
+          "name": "政治",
+          "rssUrl": "https://www3.nhk.or.jp/rss/news/cat4.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "経済",
+          "rssUrl": "https://www3.nhk.or.jp/rss/news/cat5.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "world",
+          "name": "国際",
+          "rssUrl": "https://www3.nhk.or.jp/rss/news/cat6.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "science",
+          "name": "科学・医療",
+          "rssUrl": "https://www3.nhk.or.jp/rss/news/cat3.xml",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "asahi",
+      "name": "The Asahi Shimbun",
+      "description": "Japanese newspaper with national, international and business coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.asahi.com",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.asahi.com/rss/asahi/newsheadlines.rdf",
+          "sortOrder": 0
+        },
+        {
+          "id": "society",
+          "name": "社会",
+          "rssUrl": "https://www.asahi.com/rss/asahi/national.rdf",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "国際",
+          "rssUrl": "https://www.asahi.com/rss/asahi/international.rdf",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "経済",
+          "rssUrl": "https://www.asahi.com/rss/asahi/business.rdf",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "japantimes",
+      "name": "The Japan Times",
+      "description": "English-language Japanese newspaper covering Japan and international affairs.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.japantimes.co.jp",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.japantimes.co.jp/feed/",
+          "sortOrder": 0
+        }
+      ]
+    }
+  ]
+}

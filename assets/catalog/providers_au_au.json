@@ -1,0 +1,182 @@
+{
+  "countryCode": "AU",
+  "languageCode": "au",
+  "providers": [
+    {
+      "id": "abcau",
+      "name": "ABC News Australia",
+      "description": "Australian public broadcaster with national and breaking news coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.abc.net.au/news",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.abc.net.au/news/feed/45910/rss.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "australia",
+          "name": "Australia",
+          "rssUrl": "https://www.abc.net.au/news/feed/51120/rss.xml",
+          "sortOrder": 1
+        }
+      ]
+    },
+    {
+      "id": "sbsnews",
+      "name": "SBS News",
+      "description": "Australian public broadcaster covering national and world news.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.sbs.com.au/news",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.sbs.com.au/news/feed",
+          "sortOrder": 0
+        },
+        {
+          "id": "australia",
+          "name": "Australia",
+          "rssUrl": "https://www.sbs.com.au/news/topic/australia/feed",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.sbs.com.au/news/topic/world/feed",
+          "sortOrder": 2
+        }
+      ]
+    },
+    {
+      "id": "theguardianau",
+      "name": "The Guardian Australia",
+      "description": "Australia, world, business, technology, sport and culture coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.theguardian.com/au",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.theguardian.com/australia-news/rss",
+          "sortOrder": 0
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.theguardian.com/world/rss",
+          "sortOrder": 1
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.theguardian.com/business/rss",
+          "sortOrder": 2
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://www.theguardian.com/technology/rss",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://www.theguardian.com/sport/rss",
+          "sortOrder": 4
+        },
+        {
+          "id": "entertainment",
+          "name": "Culture",
+          "rssUrl": "https://www.theguardian.com/culture/rss",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "newscomau",
+      "name": "news.com.au",
+      "description": "Australian news site covering national, world, finance, sport and entertainment news.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.news.com.au",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.news.com.au/content-feeds/latest-news-national/",
+          "sortOrder": 0
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.news.com.au/content-feeds/latest-news-world/",
+          "sortOrder": 1
+        },
+        {
+          "id": "business",
+          "name": "Finance",
+          "rssUrl": "https://www.news.com.au/content-feeds/latest-news-finance/",
+          "sortOrder": 2
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://www.news.com.au/content-feeds/latest-news-sport/",
+          "sortOrder": 3
+        },
+        {
+          "id": "entertainment",
+          "name": "Entertainment",
+          "rssUrl": "https://www.news.com.au/content-feeds/latest-news-entertainment/",
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "smh",
+      "name": "The Sydney Morning Herald",
+      "description": "Australian newspaper with national, world, business and sport coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.smh.com.au",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.smh.com.au/rss/feed.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "australia",
+          "name": "National",
+          "rssUrl": "https://www.smh.com.au/rss/national.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.smh.com.au/rss/world.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.smh.com.au/rss/business.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://www.smh.com.au/rss/sport.xml",
+          "sortOrder": 4
+        }
+      ]
+    }
+  ]
+}

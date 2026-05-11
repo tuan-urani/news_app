@@ -71,7 +71,8 @@ class RssNewsRepository implements NewsRepository {
     return _getMergedProviderArticles(
       providers,
       forceRefresh: forceRefresh,
-      categorySelector: (provider) => provider.trendCategory,
+      categorySelector: (provider) =>
+          provider.trendCategory ?? provider.latestCategory,
     );
   }
 

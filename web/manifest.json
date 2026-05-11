@@ -1,6 +1,6 @@
 {
-    "name": "news",
-    "short_name": "news",
+    "name": "TinPulse",
+    "short_name": "TinPulse",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

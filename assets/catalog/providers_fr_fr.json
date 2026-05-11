@@ -1,0 +1,114 @@
+{
+  "countryCode": "FR",
+  "languageCode": "fr",
+  "providers": [
+    {
+      "id": "lemonde",
+      "name": "Le Monde",
+      "description": "French newspaper covering France, world, politics, economy, sport and culture.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.lemonde.fr",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "À la une",
+          "rssUrl": "https://www.lemonde.fr/rss/une.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "world",
+          "name": "International",
+          "rssUrl": "https://www.lemonde.fr/international/rss_full.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "politics",
+          "name": "Politique",
+          "rssUrl": "https://www.lemonde.fr/politique/rss_full.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Économie",
+          "rssUrl": "https://www.lemonde.fr/economie/rss_full.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sport",
+          "rssUrl": "https://www.lemonde.fr/sport/rss_full.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "entertainment",
+          "name": "Culture",
+          "rssUrl": "https://www.lemonde.fr/culture/rss_full.xml",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "france24",
+      "name": "France 24",
+      "description": "French international news channel with France, business and sports coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.france24.com/fr",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.france24.com/fr/rss",
+          "sortOrder": 0
+        },
+        {
+          "id": "france",
+          "name": "France",
+          "rssUrl": "https://www.france24.com/fr/france/rss",
+          "sortOrder": 1
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.france24.com/en/business-tech/rss",
+          "sortOrder": 2
+        },
+        {
+          "id": "sports",
+          "name": "Sport",
+          "rssUrl": "https://www.france24.com/en/sport/rss",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "lefigaro",
+      "name": "Le Figaro",
+      "description": "French newspaper with breaking news, international and economy coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.lefigaro.fr",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "world",
+          "name": "International",
+          "rssUrl": "https://www.lefigaro.fr/rss/figaro_international.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "business",
+          "name": "Économie",
+          "rssUrl": "https://www.lefigaro.fr/rss/figaro_economie.xml",
+          "sortOrder": 2
+        }
+      ]
+    }
+  ]
+}

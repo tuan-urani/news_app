@@ -1,0 +1,184 @@
+{
+  "countryCode": "UK",
+  "languageCode": "uk",
+  "providers": [
+    {
+      "id": "bbc",
+      "name": "BBC News",
+      "description": "UK public service news with national, world, business, technology, entertainment and sport coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.bbc.com/news",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://feeds.bbci.co.uk/news/rss.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "uk",
+          "name": "UK",
+          "rssUrl": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://feeds.bbci.co.uk/news/business/rss.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "entertainment",
+          "name": "Entertainment",
+          "rssUrl": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+          "sortOrder": 5
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://feeds.bbci.co.uk/sport/rss.xml",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "theguardian",
+      "name": "The Guardian",
+      "description": "UK news, world affairs, business, sport and culture reporting.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.theguardian.com",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.theguardian.com/uk/rss",
+          "sortOrder": 0
+        },
+        {
+          "id": "uk",
+          "name": "UK",
+          "rssUrl": "https://www.theguardian.com/uk-news/rss",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.theguardian.com/world/rss",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.theguardian.com/business/rss",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://www.theguardian.com/sport/rss",
+          "sortOrder": 4
+        },
+        {
+          "id": "entertainment",
+          "name": "Culture",
+          "rssUrl": "https://www.theguardian.com/culture/rss",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "skynews",
+      "name": "Sky News",
+      "description": "Breaking UK, world, politics, business and technology news.",
+      "logoUrl": "",
+      "websiteUrl": "https://news.sky.com",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://feeds.skynews.com/feeds/rss/home.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "uk",
+          "name": "UK",
+          "rssUrl": "https://feeds.skynews.com/feeds/rss/uk.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://feeds.skynews.com/feeds/rss/world.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://feeds.skynews.com/feeds/rss/business.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "politics",
+          "name": "Politics",
+          "rssUrl": "https://feeds.skynews.com/feeds/rss/politics.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://feeds.skynews.com/feeds/rss/technology.xml",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "name": "The Independent",
+      "description": "UK, world, business and sport coverage from an independent British newsroom.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.independent.co.uk",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.independent.co.uk/news/uk/rss",
+          "sortOrder": 0
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.independent.co.uk/news/world/rss",
+          "sortOrder": 1
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.independent.co.uk/news/business/rss",
+          "sortOrder": 2
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://www.independent.co.uk/sport/rss",
+          "sortOrder": 3
+        }
+      ]
+    }
+  ]
+}

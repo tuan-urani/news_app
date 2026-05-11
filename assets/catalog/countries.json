@@ -13,6 +13,55 @@
       "nativeName": "United States",
       "defaultLanguageCode": "us",
       "supportedLanguageCodes": ["us"]
+    },
+    {
+      "code": "UK",
+      "name": "United Kingdom",
+      "nativeName": "United Kingdom",
+      "defaultLanguageCode": "uk",
+      "supportedLanguageCodes": ["uk"]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "nativeName": "Canada",
+      "defaultLanguageCode": "ca",
+      "supportedLanguageCodes": ["ca"]
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "nativeName": "Australia",
+      "defaultLanguageCode": "au",
+      "supportedLanguageCodes": ["au"]
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "nativeName": "Deutschland",
+      "defaultLanguageCode": "de",
+      "supportedLanguageCodes": ["de"]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "nativeName": "France",
+      "defaultLanguageCode": "fr",
+      "supportedLanguageCodes": ["fr"]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "nativeName": "日本",
+      "defaultLanguageCode": "jp",
+      "supportedLanguageCodes": ["jp"]
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "nativeName": "대한민국",
+      "defaultLanguageCode": "kr",
+      "supportedLanguageCodes": ["kr"]
     }
   ]
 }

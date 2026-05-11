@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "com.urani.news.news"
+    namespace = "com.urani.tinpulse"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -40,7 +40,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.urani.news.news"
+        applicationId = "com.urani.tinpulse"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

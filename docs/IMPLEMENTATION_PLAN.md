@@ -263,4 +263,4 @@ Thứ tự triển khai thực tế:
 - Article card phải support no-image state.
 - Fetch song song có limit.
 - Cache local.
-- Trending MVP fallback từ Latest.
+- Trending MVP fallback từ `trend` nếu có, ngược lại từ `latest`.

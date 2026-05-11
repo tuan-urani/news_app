@@ -1,0 +1,168 @@
+{
+  "countryCode": "CA",
+  "languageCode": "ca",
+  "providers": [
+    {
+      "id": "cbc",
+      "name": "CBC News",
+      "description": "Canadian public broadcaster covering Canada, world, politics, business, health, sports and technology.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.cbc.ca/news",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-topstories",
+          "sortOrder": 0
+        },
+        {
+          "id": "canada",
+          "name": "Canada",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-canada",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-world",
+          "sortOrder": 2
+        },
+        {
+          "id": "politics",
+          "name": "Politics",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-politics",
+          "sortOrder": 3
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-business",
+          "sortOrder": 4
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-health",
+          "sortOrder": 5
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-sports",
+          "sortOrder": 6
+        },
+        {
+          "id": "tech",
+          "name": "Tech",
+          "rssUrl": "https://www.cbc.ca/webfeed/rss/rss-technology",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "id": "globalnews",
+      "name": "Global News",
+      "description": "Canadian news network with national, world, politics, money, health, sports and entertainment coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://globalnews.ca",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://globalnews.ca/feed/",
+          "sortOrder": 0
+        },
+        {
+          "id": "canada",
+          "name": "Canada",
+          "rssUrl": "https://globalnews.ca/canada/feed/",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://globalnews.ca/world/feed/",
+          "sortOrder": 2
+        },
+        {
+          "id": "politics",
+          "name": "Politics",
+          "rssUrl": "https://globalnews.ca/politics/feed/",
+          "sortOrder": 3
+        },
+        {
+          "id": "business",
+          "name": "Money",
+          "rssUrl": "https://globalnews.ca/money/feed/",
+          "sortOrder": 4
+        },
+        {
+          "id": "health",
+          "name": "Health",
+          "rssUrl": "https://globalnews.ca/health/feed/",
+          "sortOrder": 5
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://globalnews.ca/sports/feed/",
+          "sortOrder": 6
+        },
+        {
+          "id": "entertainment",
+          "name": "Entertainment",
+          "rssUrl": "https://globalnews.ca/entertainment/feed/",
+          "sortOrder": 7
+        }
+      ]
+    },
+    {
+      "id": "nationalpost",
+      "name": "National Post",
+      "description": "Canadian national newspaper covering politics, business, sports and culture.",
+      "logoUrl": "",
+      "websiteUrl": "https://nationalpost.com",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://nationalpost.com/feed/",
+          "sortOrder": 0
+        },
+        {
+          "id": "canada",
+          "name": "Canada",
+          "rssUrl": "https://nationalpost.com/category/news/feed/",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "World",
+          "rssUrl": "https://nationalpost.com/category/news/world/feed/",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://nationalpost.com/category/business/feed/",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://nationalpost.com/category/sports/feed/",
+          "sortOrder": 4
+        },
+        {
+          "id": "entertainment",
+          "name": "Entertainment",
+          "rssUrl": "https://nationalpost.com/category/entertainment/feed/",
+          "sortOrder": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "countryCode": "DE",
+  "languageCode": "de",
+  "providers": [
+    {
+      "id": "tagesschau",
+      "name": "Tagesschau",
+      "description": "German public broadcaster ARD's national news service.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.tagesschau.de",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Aktuell",
+          "rssUrl": "https://www.tagesschau.de/xml/rss2",
+          "sortOrder": 0
+        },
+        {
+          "id": "germany",
+          "name": "Inland",
+          "rssUrl": "https://www.tagesschau.de/inland/index~rss2.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "world",
+          "name": "Ausland",
+          "rssUrl": "https://www.tagesschau.de/ausland/index~rss2.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Wirtschaft",
+          "rssUrl": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sport",
+          "rssUrl": "https://www.tagesschau.de/sport/index~rss2.xml",
+          "sortOrder": 4
+        },
+        {
+          "id": "science",
+          "name": "Wissen",
+          "rssUrl": "https://www.tagesschau.de/wissen/index~rss2.xml",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "spiegel",
+      "name": "DER SPIEGEL",
+      "description": "German magazine covering politics, business, technology and sport.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.spiegel.de",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.spiegel.de/index.rss",
+          "sortOrder": 0
+        },
+        {
+          "id": "politics",
+          "name": "Politik",
+          "rssUrl": "https://www.spiegel.de/politik/index.rss",
+          "sortOrder": 1
+        },
+        {
+          "id": "business",
+          "name": "Wirtschaft",
+          "rssUrl": "https://www.spiegel.de/wirtschaft/index.rss",
+          "sortOrder": 2
+        },
+        {
+          "id": "tech",
+          "name": "Netzwelt",
+          "rssUrl": "https://www.spiegel.de/netzwelt/index.rss",
+          "sortOrder": 3
+        },
+        {
+          "id": "sports",
+          "name": "Sport",
+          "rssUrl": "https://www.spiegel.de/sport/index.rss",
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "zeit",
+      "name": "DIE ZEIT",
+      "description": "German weekly newspaper with politics, business and digital coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.zeit.de",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://newsfeed.zeit.de/index",
+          "sortOrder": 0
+        },
+        {
+          "id": "politics",
+          "name": "Politik",
+          "rssUrl": "https://newsfeed.zeit.de/politik/index",
+          "sortOrder": 1
+        },
+        {
+          "id": "business",
+          "name": "Wirtschaft",
+          "rssUrl": "https://newsfeed.zeit.de/wirtschaft/index",
+          "sortOrder": 2
+        },
+        {
+          "id": "tech",
+          "name": "Digital",
+          "rssUrl": "https://newsfeed.zeit.de/digital/index",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "dw",
+      "name": "Deutsche Welle",
+      "description": "Germany's international broadcaster with global German-language coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.dw.com",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://rss.dw.com/xml/rss-de-all",
+          "sortOrder": 0
+        }
+      ]
+    }
+  ]
+}

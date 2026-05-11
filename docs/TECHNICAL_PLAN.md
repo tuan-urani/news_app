@@ -137,7 +137,7 @@ Rules:
 - Sites chỉ hiển thị provider user đã follow.
 - Feed tổng hợp bài từ provider đã follow.
 - Latest sort theo publishedAt desc.
-- Trending MVP có thể fallback từ latest/recommended.
+- Trending MVP fallback từ category `trend` nếu có, ngược lại dùng `latest`.
 - Saved độc lập với follow state.
 
 ### Phase 7: Provider Detail

@@ -6,7 +6,7 @@
       "id": "vnexpress",
       "name": "VnExpress",
       "description": "Tin nhanh Việt Nam và thế giới.",
-      "logoUrl": "",
+      "logoUrl": "https://s.vnecdn.net/vnexpress/i/v20/logos/vne_logo_rss.png",
       "websiteUrl": "https://vnexpress.net",
       "isRecommended": true,
       "categories": [
@@ -104,7 +104,7 @@
       "id": "thanhnien",
       "name": "Thanh Niên",
       "description": "Tin tức 24h, thời sự và đời sống.",
-      "logoUrl": "",
+      "logoUrl": "https://static.thanhnien.com.vn/thanhnien.vn/image/logo-share.jpg",
       "websiteUrl": "https://thanhnien.vn",
       "isRecommended": true,
       "categories": [
@@ -156,7 +156,7 @@
       "id": "dantri",
       "name": "Dân Trí",
       "description": "Tin tức Việt Nam và quốc tế cập nhật nhanh.",
-      "logoUrl": "",
+      "logoUrl": "https://icdn.dantri.com.vn/2022/12/14/3-1671004462503.png",
       "websiteUrl": "https://dantri.com.vn",
       "isRecommended": true,
       "categories": [

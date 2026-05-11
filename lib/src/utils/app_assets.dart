@@ -1,6 +1,7 @@
 class AppAssets {
   AppAssets._();
 
+  static const String appIconPng = 'assets/images/app_icon.png';
   static const String iconsInputRequiredSvg =
       'assets/images/icons/input_required.svg';
   static const String iconsChevronDownSvg =

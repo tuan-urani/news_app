@@ -1,0 +1,108 @@
+{
+  "countryCode": "KR",
+  "languageCode": "kr",
+  "providers": [
+    {
+      "id": "yonhap",
+      "name": "Yonhap News Agency",
+      "description": "South Korean news agency with national, sports and culture coverage.",
+      "logoUrl": "",
+      "websiteUrl": "https://en.yna.co.kr",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://en.yna.co.kr/RSS/news.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "korea",
+          "name": "National",
+          "rssUrl": "https://en.yna.co.kr/RSS/national.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "sports",
+          "name": "Sports",
+          "rssUrl": "https://en.yna.co.kr/RSS/sports.xml",
+          "sortOrder": 2
+        },
+        {
+          "id": "entertainment",
+          "name": "Culture",
+          "rssUrl": "https://en.yna.co.kr/RSS/culture.xml",
+          "sortOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "kbsworld",
+      "name": "KBS World",
+      "description": "Korean public broadcaster's English service with Korea, politics, economy and culture news.",
+      "logoUrl": "",
+      "websiteUrl": "https://world.kbs.co.kr/service/news_main.htm?lang=e",
+      "isRecommended": true,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://world.kbs.co.kr/rss/rss_news.htm?lang=e",
+          "sortOrder": 0
+        },
+        {
+          "id": "korea",
+          "name": "Korea",
+          "rssUrl": "https://world.kbs.co.kr/rss/rss_news.htm?lang=e&id=IK",
+          "sortOrder": 1
+        },
+        {
+          "id": "politics",
+          "name": "Politics",
+          "rssUrl": "https://world.kbs.co.kr/rss/rss_news.htm?lang=e&id=Po",
+          "sortOrder": 2
+        },
+        {
+          "id": "business",
+          "name": "Economy",
+          "rssUrl": "https://world.kbs.co.kr/rss/rss_news.htm?lang=e&id=Ec",
+          "sortOrder": 3
+        },
+        {
+          "id": "entertainment",
+          "name": "Culture",
+          "rssUrl": "https://world.kbs.co.kr/rss/rss_news.htm?lang=e&id=Cu",
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "businesskorea",
+      "name": "BusinessKorea",
+      "description": "Korean business, industry and technology news.",
+      "logoUrl": "",
+      "websiteUrl": "https://www.businesskorea.co.kr",
+      "isRecommended": false,
+      "categories": [
+        {
+          "id": "latest",
+          "name": "Latest",
+          "rssUrl": "https://www.businesskorea.co.kr/rss/allArticle.xml",
+          "sortOrder": 0
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "rssUrl": "https://www.businesskorea.co.kr/rss/allArticle.xml",
+          "sortOrder": 1
+        },
+        {
+          "id": "tech",
+          "name": "ICT",
+          "rssUrl": "https://www.businesskorea.co.kr/rss/S1N21.xml",
+          "sortOrder": 2
+        }
+      ]
+    }
+  ]
+}

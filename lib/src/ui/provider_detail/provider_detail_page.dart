@@ -39,59 +39,66 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
   Widget build(BuildContext context) {
     return BlocProvider<ProviderDetailBloc>.value(
       value: _bloc,
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(),
-        body: BlocBuilder<ProviderDetailBloc, ProviderDetailState>(
-          builder: (context, state) {
-            if (state.status == FetchStatus.initial ||
-                (state.status == FetchStatus.loading &&
-                    state.provider == null)) {
-              return const ProviderDetailLoadingView();
-            }
+      child: BlocBuilder<ProviderDetailBloc, ProviderDetailState>(
+        builder: (context, state) {
+          final provider = state.provider;
 
-            final provider = state.provider;
-            if (provider == null) {
-              return EmptyStateView(
-                title: LocaleKey.error.tr,
-                subtitle: state.errorMessage ?? LocaleKey.providerNoArticles.tr,
-              );
-            }
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            appBar: AppBar(
+              title: provider == null ? null : Text(provider.name),
+            ),
+            body: Builder(
+              builder: (context) {
+                if (state.status == FetchStatus.initial ||
+                    (state.status == FetchStatus.loading && provider == null)) {
+                  return const ProviderDetailLoadingView();
+                }
 
-            return Column(
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                  child: ProviderDetailHeader(
-                    provider: provider,
-                    isFollowing: state.isFollowing,
-                    onFollowTap: _bloc.toggleFollow,
-                  ),
-                ),
-                ProviderCategoryChips(
-                  categories: provider.categories,
-                  selectedCategoryId: state.selectedCategoryId,
-                  onCategoryTap: _bloc.selectCategory,
-                ),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: state.status == FetchStatus.loading
-                      ? const ProviderArticleLoadingList()
-                      : _ProviderArticles(
-                          state: state,
-                          onRefresh: () => _bloc.selectCategory(
-                            state.selectedCategoryId,
-                            forceRefresh: true,
-                          ),
-                          onOpenArticle: _openArticle,
-                          onBookmarkTap: _bloc.toggleBookmark,
-                          onLoadMore: _bloc.loadMoreArticles,
-                        ),
-                ),
-              ],
-            );
-          },
-        ),
+                if (provider == null) {
+                  return EmptyStateView(
+                    title: LocaleKey.error.tr,
+                    subtitle:
+                        state.errorMessage ?? LocaleKey.providerNoArticles.tr,
+                  );
+                }
+
+                return Column(
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                      child: ProviderDetailHeader(
+                        provider: provider,
+                        isFollowing: state.isFollowing,
+                        onFollowTap: _bloc.toggleFollow,
+                      ),
+                    ),
+                    ProviderCategoryChips(
+                      categories: provider.categories,
+                      selectedCategoryId: state.selectedCategoryId,
+                      onCategoryTap: _bloc.selectCategory,
+                    ),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: state.status == FetchStatus.loading
+                          ? const ProviderArticleLoadingList()
+                          : _ProviderArticles(
+                              state: state,
+                              onRefresh: () => _bloc.selectCategory(
+                                state.selectedCategoryId,
+                                forceRefresh: true,
+                              ),
+                              onOpenArticle: _openArticle,
+                              onBookmarkTap: _bloc.toggleBookmark,
+                              onLoadMore: _bloc.loadMoreArticles,
+                            ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          );
+        },
       ),
     );
   }
